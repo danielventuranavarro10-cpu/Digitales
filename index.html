@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Infantil Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Baloo 2', cursive;
+}
+
+/* VIDEO FONDO */
+.video-bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+.video-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.35);
+  z-index:-1;
+}
+
+/* CONTENEDOR */
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* TARJETA */
+.card{
+  background:rgba(255,255,255,0.9);
+  border-radius:25px;
+  padding:30px 25px;
+  max-width:420px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,0.35);
+  animation:fadeIn 1.5s ease;
+}
+
+/* ANIMACION */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* TITULOS */
+.card h1{
+  font-size:40px;
+  color:#4a90ff;
+}
+
+.card h2{
+  font-size:28px;
+  margin-top:5px;
+  color:#444;
+}
+
+.card p{
+  font-size:18px;
+  color:#555;
+  margin:12px 0;
+}
+
+/* CAJAS INFO */
+.info-box{
+  background:linear-gradient(135deg,#ffe4f1,#e0f4ff);
+  border-radius:18px;
+  padding:15px;
+  margin-top:15px;
+}
+
+.info-box span{
+  display:block;
+  font-size:20px;
+  margin:6px 0;
+}
+
+/* EMOJIS */
+.emoji{
+  font-size:30px;
+  margin:10px 0;
+  animation:flotar 2.5s infinite ease-in-out;
+}
+
+@keyframes flotar{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+  100%{transform:translateY(0);}
+}
+
+/* CONTADOR PREMIUM */
+.countdown-container{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+}
+
+.time-box{
+  background:linear-gradient(135deg,#4a90ff,#8ec5ff);
+  color:white;
+  border-radius:15px;
+  padding:10px 12px;
+  min-width:70px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  animation:flotar 3s infinite ease-in-out;
+}
+
+.time-box span{
+  font-size:22px;
+  font-weight:bold;
+  display:block;
+}
+
+.time-box small{
+  font-size:12px;
+}
+
+/* BOTON MUSICA */
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,0.85);
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+  z-index:10;
+  transition:0.3s;
+}
+
+.music-btn:hover{
+  transform:scale(1.1);
+}
+
+/* BOTON WHATSAPP */
+.whatsapp-btn{
+  margin-top:18px;
+  display:inline-block;
+  background:#25D366;
+  color:white;
+  padding:12px 18px;
+  border-radius:14px;
+  text-decoration:none;
+  font-size:18px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+.whatsapp-btn:hover{
+  transform:scale(1.05);
+  background:#1ebe5d;
+}
+
+/* BOTON MAPA */
+.map-btn{
+  margin-top:10px;
+  display:inline-block;
+  background:#4285F4;
+  color:white;
+  padding:10px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.map-btn:hover{
+  transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="assets/niños.mp4" type="video/mp4">
+</video>
+<div class="video-overlay"></div>
+
+<div class="container">
+  <div class="card">
+
+    <div class="emoji">🎉🎈🎂</div>
+
+    <h1>¡Estás Invitado!</h1>
+    <h2>A celebrar conmigo</h2>
+
+    <h1>Mateo Gael</h1>
+    <p>cumple dos añitos lleno de sonrisas</p>
+
+    <div class="info-box">
+      <span>📅 <strong>Día:</strong> Jueves 26</span>
+      <span>⏰ <strong>Hora:</strong> 4:00 PM</span>
+      <span>📍 <strong>Lugar:</strong> Playa los Órganos</span>
+    </div>
+
+    <div class="info-box">
+      <span>🎁 ¡Habrá juegos!</span>
+      <span>🍰 Torta deliciosa</span>
+      <span>🎈 Muchas sorpresas</span>
+    </div>
+
+    <!-- CONTADOR PREMIUM -->
+    <div class="countdown-container">
+      <div class="time-box">
+        <span id="days">0</span>
+        <small>Días</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">0</span>
+        <small>Horas</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">0</span>
+        <small>Min</small>
+      </div>
+    </div>
+
+    <p>¡Ven a compartir este día tan especial conmigo! 💖</p>
+
+    <a class="whatsapp-btn" href="https://wa.me/51994053181" target="_blank">
+      Confirmar asistencia 📲
+    </a>
+
+    <br>
+
+    <a class="map-btn" href="https://maps.google.com/?q=Los+Organos+Peru" target="_blank">
+      Ver ubicación 📍
+    </a>
+
+    <div class="emoji">🧸✨🎠</div>
+
+  </div>
+</div>
+
+<audio id="bg-music" loop>
+  <source src="assets/cumple.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+// MUSICA
+const music = document.getElementById("bg-music");
+let playing = false;
+function toggleMusic(){
+  playing ? music.pause() : music.play();
+  playing = !playing;
+}
+
+// CONTADOR PREMIUM
+const targetDate = new Date("2026-02-26T16:00:00").getTime();
+setInterval(()=>{
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  const days = Math.floor(distance / (1000*60*60*24));
+  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+},1000);
+
+// CONFETI
+window.onload = ()=>{
+  confetti({particleCount:150,spread:90,origin:{ y:0.6 }});
+};
+</script>
+
+</body>
+</html>
